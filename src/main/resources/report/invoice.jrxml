@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="invoice" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="60" whenNoDataType="AllSectionsNoDetail">
+    <style name="base" fontName="Vazirmatn" fontSize="10" pdfFontName="Vazirmatn" isPdfEmbedded="true"/>
+    <style name="title" fontName="Vazirmatn" fontSize="15" isBold="true" pdfFontName="Vazirmatn-Bold" isPdfEmbedded="true"/>
+    <style name="th" fontName="Vazirmatn" fontSize="9" isBold="true" pdfFontName="Vazirmatn-Bold" isPdfEmbedded="true"/>
+    <style name="bold" fontName="Vazirmatn" fontSize="10" isBold="true" pdfFontName="Vazirmatn-Bold" isPdfEmbedded="true"/>
+    <parameter name="invoiceTitle" class="java.lang.String"/>
+    <parameter name="invoiceNumber" class="java.lang.String"/>
+    <parameter name="invoiceDate" class="java.lang.String"/>
+    <parameter name="storeName" class="java.lang.String"/>
+    <parameter name="storePhone" class="java.lang.String"/>
+    <parameter name="storeAddress" class="java.lang.String"/>
+    <parameter name="economicCode" class="java.lang.String"/>
+    <parameter name="customerName" class="java.lang.String"/>
+    <parameter name="customerPhone" class="java.lang.String"/>
+    <parameter name="customerAddress" class="java.lang.String"/>
+    <parameter name="subtotal" class="java.lang.String"/>
+    <parameter name="discount" class="java.lang.String"/>
+    <parameter name="taxRate" class="java.lang.String"/>
+    <parameter name="taxAmount" class="java.lang.String"/>
+    <parameter name="total" class="java.lang.String"/>
+    <parameter name="paid" class="java.lang.String"/>
+    <parameter name="balance" class="java.lang.String"/>
+    <parameter name="notesStr" class="java.lang.String"/>
+    <parameter name="logoPath" class="java.lang.String"/>
+    <field name="name" class="java.lang.String"/>
+    <field name="qty" class="java.lang.String"/>
+    <field name="unit" class="java.lang.String"/>
+    <field name="unitPrice" class="java.lang.String"/>
+    <field name="lineTotal" class="java.lang.String"/>
+    <title>
+        <band height="150">
+            <image>
+                <reportElement x="475" y="10" width="70" height="70"/>
+                <imageExpression><![CDATA[$P{logoPath}]]></imageExpression>
+            </image>
+            <staticText>
+                <reportElement style="title" x="145" y="10" width="320" height="25"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[فاکتور فروش تجهیزات ایمنی و آتش‌نشانی]]></text>
+            </staticText>
+            <textField>
+                <reportElement style="title" x="145" y="34" width="320" height="20" forecolor="#C05A10"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$P{invoiceTitle}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="10" y="62" width="535" height="16"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA["نام فروشگاه: " + $P{storeName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="10" y="78" width="535" height="16"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA["تلفن: " + $P{storePhone} + "    کد اقتصادی: " + $P{economicCode}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="10" y="94" width="535" height="16"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA["نشانی: " + $P{storeAddress}]]></textFieldExpression>
+            </textField>
+            <rectangle radius="4">
+                <reportElement x="10" y="116" width="535" height="30" mode="Opaque" backcolor="#F0F2F7"/>
+            </rectangle>
+            <textField>
+                <reportElement style="base" x="370" y="122" width="170" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["شماره فاکتور: " + $P{invoiceNumber}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="15" y="122" width="340" height="18"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA["تاریخ صدور: " + $P{invoiceDate}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="22">
+            <rectangle radius="0">
+                <reportElement x="10" y="0" width="535" height="22" mode="Opaque" backcolor="#182B4D"/>
+            </rectangle>
+            <staticText>
+                <reportElement style="th" x="360" y="3" width="180" height="16" forecolor="#FFFFFF" mode="Opaque" backcolor="#182B4D"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[شرح کالا / خدمات]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="th" x="320" y="3" width="40" height="16" forecolor="#FFFFFF" mode="Opaque" backcolor="#182B4D"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[تعداد]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="th" x="235" y="3" width="85" height="16" forecolor="#FFFFFF" mode="Opaque" backcolor="#182B4D"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[قیمت واحد (تومان)]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="th" x="15" y="3" width="220" height="16" forecolor="#FFFFFF" mode="Opaque" backcolor="#182B4D"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[مبلغ کل (تومان)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <rectangle>
+                <reportElement mode="Opaque" backcolor="#FFFFFF" x="10" y="0" width="535" height="20"/>
+<graphicElement><pen lineWidth="0.5" lineColor="#B9C2D4"/></graphicElement>
+            </rectangle>
+            <textField isStretchWithOverflow="true">
+                <reportElement style="base" x="445" y="2" width="95" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="385" y="2" width="55" height="16"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{qty}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="300" y="2" width="80" height="16"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{unitPrice}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="15" y="2" width="280" height="16"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{lineTotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <summary>
+        <band height="190">
+            <rectangle radius="0">
+                <reportElement mode="Opaque" backcolor="#F0F2F7" x="255" y="8" width="290" height="120"/>
+<graphicElement><pen lineWidth="0.5" lineColor="#B9C2D4"/></graphicElement>
+            </rectangle>
+            <textField>
+                <reportElement style="base" x="265" y="14" width="140" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["جمع کل کالاها:"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="410" y="14" width="130" height="16"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{subtotal} + " تومان"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="265" y="34" width="140" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["تخفیف:"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="410" y="34" width="130" height="16"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{discount} + " تومان"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="265" y="54" width="140" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["مالیات و عوارض (" + $P{taxRate} + "٪):"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="410" y="54" width="130" height="16"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{taxAmount} + " تومان"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="bold" x="265" y="74" width="140" height="18"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["مبلغ نهایی:"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="bold" x="410" y="74" width="130" height="18" forecolor="#C05A10"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{total} + " تومان"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="265" y="96" width="140" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["پرداخت‌شده:"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="410" y="96" width="130" height="16"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{paid} + " تومان"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="bold" x="265" y="116" width="140" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["مانده حساب:"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="bold" x="410" y="116" width="130" height="16" forecolor="#8C2B2B"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$P{balance} + " تومان"]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement style="base" x="10" y="8" width="240" height="120"/>
+                <textElement textAlignment="Right" verticalAlignment="Top"/>
+                <textFieldExpression><![CDATA["توضیحات:\n" + ($P{notesStr} == null ? "-" : $P{notesStr})]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="10" y="135" width="270" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["اطلاعات مشتری: " + $P{customerName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="10" y="151" width="270" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["تلفن: " + $P{customerPhone}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="base" x="285" y="135" width="260" height="16"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA["مهر و امضای فروشنده"]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="320" y="185" width="210" height="1"/>
+                <graphicElement><pen lineWidth="0.7" lineColor="#6B7B99"/></graphicElement>
+            </line>
+            <line>
+                <reportElement x="20" y="185" width="210" height="1"/>
+                <graphicElement><pen lineWidth="0.7" lineColor="#6B7B99"/></graphicElement>
+            </line>
+            <textField>
+                <reportElement style="base" x="285" y="168" width="260" height="16"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA["مهر و امضای خریدار"]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

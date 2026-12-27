@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>
+    <fontFamily name="Vazirmatn">
+        <normal>fonts/Vazirmatn-Regular.ttf</normal>
+        <bold>fonts/Vazirmatn-Bold.ttf</bold>
+        <italic>fonts/Vazirmatn-Regular.ttf</italic>
+        <italicBold>fonts/Vazirmatn-Bold.ttf</italicBold>
+        <pdfEncoding>Identity-H</pdfEncoding>
+        <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+    <fontFamily name="Vazirmatn FD">
+        <normal>fonts/Vazirmatn-FD-Regular.ttf</normal>
+        <bold>fonts/Vazirmatn-FD-Bold.ttf</bold>
+        <italic>fonts/Vazirmatn-FD-Regular.ttf</italic>
+        <italicBold>fonts/Vazirmatn-FD-Bold.ttf</italicBold>
+        <pdfEncoding>Identity-H</pdfEncoding>
+        <pdfEmbedded>true</pdfEmbedded>
+    </fontFamily>
+</fontFamilies>
